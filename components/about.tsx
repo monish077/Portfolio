@@ -27,8 +27,8 @@ const PILLARS = [
 
 const STATISTICS = [
   { value: "2+", label: "Years Learning & Building", desc: "Constant growth & high excellence" },
-  { value: "10+", label: "Certifications Completed", desc: "Verified system capabilities" },
-  { value: "2", label: "Production Platforms", desc: "Live user-facing architectures" },
+  { value: "8+", label: "Certifications Completed", desc: "Verified system capabilities" },
+  { value: "6+", label: "Deployed Projects", desc: "Full Stack, AI, & Client Sites" },
   { value: "Full Stack", label: "Developer Mindset", desc: "Trained across modern frameworks" },
 ];
 

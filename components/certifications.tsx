@@ -13,15 +13,14 @@ interface Certificate {
 }
 
 const CERTS: Certificate[] = [
-  { title: "Frontend Developer (React)", issuer: "Meta / Coursera Verified", category: "development", year: "2024", glow: "hover:shadow-blue-500/10 hover:border-blue-500/30" },
-  { title: "React Basics", issuer: "Meta Certification Core", category: "development", year: "2024", glow: "hover:shadow-cyan-400/10 hover:border-cyan-400/30" },
-  { title: "JavaScript Programming", issuer: "Certified Core Institute", category: "programming", year: "2023", glow: "hover:shadow-yellow-500/10 hover:border-yellow-500/30" },
-  { title: "Python Programming", issuer: "Advanced Coding Academy", category: "programming", year: "2023", glow: "hover:shadow-blue-600/10 hover:border-blue-600/30" },
-  { title: "Java Business Application", issuer: "Enterprise Engineering Course", category: "programming", year: "2024", glow: "hover:shadow-orange-500/10 hover:border-orange-500/30" },
-  { title: "MongoDB Certifications", issuer: "MongoDB University Core", category: "development", year: "2024", glow: "hover:shadow-green-500/10 hover:border-green-500/30" },
-  { title: "J.P. Morgan Job Simulation", issuer: "Forage - Software Engineering", category: "simulation", year: "2024", glow: "hover:shadow-purple-500/10 hover:border-purple-500/30" },
-  { title: "Accenture Product Design", issuer: "Forage - Systems Design", category: "simulation", year: "2024", glow: "hover:shadow-pink-500/10 hover:border-pink-500/30" },
-  { title: "AI Tools and Trends", issuer: "Emerging Tech Verified", category: "simulation", year: "2024", glow: "hover:shadow-amber-400/10 hover:border-amber-400/30" },
+  { title: "Frontend Developer (React)", issuer: "HackerRank Verified", category: "development", year: "2024", glow: "hover:shadow-blue-500/10 hover:border-blue-500/30" },
+  { title: "React Basics", issuer: "HackerRank Verified", category: "development", year: "2024", glow: "hover:shadow-cyan-400/10 hover:border-cyan-400/30" },
+  { title: "Python Programming", issuer: "GUVI Certified", category: "programming", year: "2023", glow: "hover:shadow-blue-600/10 hover:border-blue-600/30" },
+  { title: "Java Business Application Training", issuer: "IIT Bombay", category: "programming", year: "2024", glow: "hover:shadow-orange-500/10 hover:border-orange-500/30" },
+  { title: "MongoDB for Students", issuer: "MongoDB University", category: "development", year: "2024", glow: "hover:shadow-green-500/10 hover:border-green-500/30" },
+  { title: "MongoDB AI & Vector Search", issuer: "MongoDB University", category: "development", year: "2024", glow: "hover:shadow-purple-500/10 hover:border-purple-500/30" },
+  { title: "J.P. Morgan Software Engineering Simulation", issuer: "Forage Job Simulation", category: "simulation", year: "2024", glow: "hover:shadow-purple-500/10 hover:border-purple-500/30" },
+  { title: "Accenture Product Design Simulation", issuer: "Forage Job Simulation", category: "simulation", year: "2024", glow: "hover:shadow-pink-500/10 hover:border-pink-500/30" },
 ];
 
 export default function CertificationsSection() {

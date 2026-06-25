@@ -2,45 +2,53 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Layers, Database, Code, ShieldCheck, Terminal, Compass } from "lucide-react";
+import { Layers, Database, Code, ShieldCheck, Terminal, Compass, Cpu } from "lucide-react";
 
 interface SkillItem {
   name: string;
   level: number; // Percentage
-  category: "frontend" | "backend" | "database" | "tools";
+  category: "frontend" | "backend" | "database" | "ai_ml" | "tools";
   color: string; // Tailwind glow border color style
   iconName: string;
 }
 
 const SKILLS_DATA: SkillItem[] = [
   // Frontend
-  { name: "React.js", level: 90, category: "frontend", color: "hover:border-blue-500/50 hover:shadow-blue-500/10", iconName: "⚛️" },
-  { name: "JavaScript", level: 92, category: "frontend", color: "hover:border-yellow-500/50 hover:shadow-yellow-500/10", iconName: "🟨" },
+  { name: "React.js", level: 92, category: "frontend", color: "hover:border-blue-500/50 hover:shadow-blue-500/10", iconName: "⚛️" },
+  { name: "JavaScript", level: 90, category: "frontend", color: "hover:border-yellow-500/50 hover:shadow-yellow-500/10", iconName: "🟨" },
   { name: "HTML5", level: 95, category: "frontend", color: "hover:border-orange-500/50 hover:shadow-orange-500/10", iconName: "🟧" },
   { name: "CSS3", level: 88, category: "frontend", color: "hover:border-blue-400/50 hover:shadow-blue-400/10", iconName: "🟦" },
 
   // Backend
-  { name: "Node.js", level: 85, category: "backend", color: "hover:border-green-500/50 hover:shadow-green-500/10", iconName: "🟩" },
+  { name: "Node.js", level: 88, category: "backend", color: "hover:border-green-500/50 hover:shadow-green-500/10", iconName: "🟩" },
   { name: "Express.js", level: 86, category: "backend", color: "hover:border-zinc-400/50 hover:shadow-zinc-400/10", iconName: "🚂" },
-  { name: "Spring Boot", level: 80, category: "backend", color: "hover:border-green-600/50 hover:shadow-green-600/10", iconName: "🍃" },
+  { name: "Spring Boot", level: 82, category: "backend", color: "hover:border-green-600/50 hover:shadow-green-600/10", iconName: "🍃" },
+  { name: "Java", level: 85, category: "backend", color: "hover:border-red-500/50 hover:shadow-red-500/10", iconName: "☕" },
+  { name: "REST APIs", level: 90, category: "backend", color: "hover:border-teal-500/50 hover:shadow-teal-500/10", iconName: "🔌" },
 
   // Database
-  { name: "MongoDB", level: 84, category: "database", color: "hover:border-green-400/50 hover:shadow-green-400/10", iconName: "🍃" },
+  { name: "MongoDB", level: 86, category: "database", color: "hover:border-green-400/50 hover:shadow-green-400/10", iconName: "🍃" },
   { name: "MySQL", level: 88, category: "database", color: "hover:border-blue-600/50 hover:shadow-blue-600/10", iconName: "🐬" },
-  { name: "Cloudinary", level: 82, category: "database", color: "hover:border-blue-300/50 hover:shadow-blue-300/10", iconName: "☁️" },
+  { name: "Vector Databases", level: 80, category: "database", color: "hover:border-purple-500/50 hover:shadow-purple-500/10", iconName: "📐" },
+
+  // AI & ML
+  { name: "Python", level: 92, category: "ai_ml", color: "hover:border-yellow-400/50 hover:shadow-yellow-400/10", iconName: "🐍" },
+  { name: "Machine Learning", level: 85, category: "ai_ml", color: "hover:border-emerald-500/50 hover:shadow-emerald-500/10", iconName: "🧠" },
+  { name: "Pandas & NumPy", level: 88, category: "ai_ml", color: "hover:border-blue-300/50 hover:shadow-blue-300/10", iconName: "📊" },
+  { name: "Scikit-Learn", level: 84, category: "ai_ml", color: "hover:border-orange-400/50 hover:shadow-orange-400/10", iconName: "🤖" },
+  { name: "LangChain & RAG", level: 82, category: "ai_ml", color: "hover:border-pink-500/50 hover:shadow-pink-500/10", iconName: "🦜" },
+  { name: "Prompt Engineering", level: 90, category: "ai_ml", color: "hover:border-indigo-400/50 hover:shadow-indigo-400/10", iconName: "📝" },
+  { name: "C Language", level: 80, category: "ai_ml", color: "hover:border-blue-700/50 hover:shadow-blue-700/10", iconName: "⚙️" },
 
   // Tools
-  { name: "Git", level: 90, category: "tools", color: "hover:border-orange-600/50 hover:shadow-orange-600/10", iconName: "🔀" },
-  { name: "GitHub", level: 92, category: "tools", color: "hover:border-zinc-300/50 hover:shadow-zinc-300/10", iconName: "🐙" },
+  { name: "Git & GitHub", level: 90, category: "tools", color: "hover:border-orange-600/50 hover:shadow-orange-600/10", iconName: "🔀" },
   { name: "Postman", level: 88, category: "tools", color: "hover:border-orange-400/50 hover:shadow-orange-400/10", iconName: "🚀" },
   { name: "VS Code", level: 94, category: "tools", color: "hover:border-blue-500/50 hover:shadow-blue-500/10", iconName: "💻" },
-  { name: "Vercel", level: 91, category: "tools", color: "hover:border-white/50 hover:shadow-white/10", iconName: "▲" },
-  { name: "Render", level: 85, category: "tools", color: "hover:border-teal-500/50 hover:shadow-teal-500/10", iconName: "🌌" },
-  { name: "Fly.io", level: 78, category: "tools", color: "hover:border-purple-600/50 hover:shadow-purple-600/10", iconName: "🎈" },
+  { name: "Jupyter Notebook", level: 85, category: "tools", color: "hover:border-orange-500/50 hover:shadow-orange-500/10", iconName: "📓" },
 ];
 
 export default function SkillsSection() {
-  const [activeCategory, setActiveCategory] = useState<"all" | "frontend" | "backend" | "database" | "tools">("all");
+  const [activeCategory, setActiveCategory] = useState<"all" | "frontend" | "backend" | "database" | "ai_ml" | "tools">("all");
 
   const filteredSkills = activeCategory === "all"
     ? SKILLS_DATA
@@ -51,6 +59,7 @@ export default function SkillsSection() {
     { id: "frontend", label: "Front End", count: SKILLS_DATA.filter((s) => s.category === "frontend").length, icon: Code },
     { id: "backend", label: "Back End", count: SKILLS_DATA.filter((s) => s.category === "backend").length, icon: Terminal },
     { id: "database", label: "Database", count: SKILLS_DATA.filter((s) => s.category === "database").length, icon: Database },
+    { id: "ai_ml", label: "AI & ML / Python", count: SKILLS_DATA.filter((s) => s.category === "ai_ml").length, icon: Cpu },
     { id: "tools", label: "Tools", count: SKILLS_DATA.filter((s) => s.category === "tools").length, icon: Layers },
   ] as const;
 
